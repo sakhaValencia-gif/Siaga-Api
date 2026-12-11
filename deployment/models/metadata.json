@@ -1,0 +1,30 @@
+{
+  "features": [
+    "hujan",
+    "hujan_7h",
+    "hujan_14h",
+    "hujan_30h",
+    "hari_tanpa_hujan",
+    "suhu_maks",
+    "rh_min",
+    "angin",
+    "hs_padat_1h",
+    "hs_padat_3h",
+    "hs_padat_7h",
+    "bulan_sin",
+    "bulan_cos"
+  ],
+  "classes": [
+    "Rendah",
+    "Sedang",
+    "Tinggi"
+  ],
+  "n_trees": 100,
+  "train_rows": 40712,
+  "train_period": "2015-2022",
+  "max_depth": 20,
+  "min_leaf": 5,
+  "seed": 42,
+  "accuracy": 0.7419100236779794,
+  "mode": "historical_demo"
+}

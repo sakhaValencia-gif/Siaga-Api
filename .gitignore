@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+firms_key.local.txt
+.venv/
+Dataset/era5_land_kalteng/
+Dataset/DL_FIRE_SV-C2_858279.zip
+Dataset/fire_archive_SV-C2_858279.csv
+SIAGA_API_Deployment_*.zip

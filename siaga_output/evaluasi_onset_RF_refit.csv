@@ -1,0 +1,4 @@
+model,kondisi_tenang,onset,TP,FP,FN,TN,recall_onset,precision_onset,f1_onset,false_alarm_rate,false_discovery_rate
+Mayoritas,5790,1280,0,0,1280,4510,0.0,,0.0,0.0,
+Persistence,5790,1280,0,0,1280,4510,0.0,,0.0,0.0,
+RF_refit,5790,1280,358,409,922,4101,0.2796875,0.4667535853976532,0.3497801660967269,0.09068736141906873,0.5332464146023468

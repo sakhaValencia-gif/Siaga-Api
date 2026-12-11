@@ -1,0 +1,10 @@
+{
+  "jumlah_data_latih": 40712,
+  "periode_latih": "2015-2022",
+  "param_terbaik": {
+    "max_depth": 20,
+    "min_daun": 5
+  },
+  "jumlah_pohon": 100,
+  "seed": 42
+}

@@ -1,0 +1,12 @@
+{
+  "validasi": "bergulir",
+  "param_terbaik": {
+    "max_depth": 4,
+    "learning_rate": 0.1
+  },
+  "metrik_uji": {
+    "F1-macro": 0.6567,
+    "Recall Tinggi": 0.8528,
+    "Recall onset": 0.3203
+  }
+}

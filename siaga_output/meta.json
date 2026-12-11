@@ -1,0 +1,36 @@
+{
+  "X_persentil90": 28.434032260621407,
+  "fitur": [
+    "hujan",
+    "hujan_7h",
+    "hujan_14h",
+    "hujan_30h",
+    "hari_tanpa_hujan",
+    "suhu_maks",
+    "rh_min",
+    "angin",
+    "hs_padat_1h",
+    "hs_padat_3h",
+    "hs_padat_7h",
+    "bulan_sin",
+    "bulan_cos"
+  ],
+  "jumlah_per_kelas": {
+    "latih": {
+      "Rendah": 21230,
+      "Sedang": 13024,
+      "Tinggi": 1446
+    },
+    "validasi": {
+      "Rendah": 3499,
+      "Sedang": 1513,
+      "Tinggi": 0
+    },
+    "uji": {
+      "Rendah": 5843,
+      "Sedang": 4096,
+      "Tinggi": 197
+    }
+  },
+  "baris_fitur_tidak_lengkap": 0
+}
