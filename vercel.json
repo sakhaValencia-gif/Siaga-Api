@@ -1,0 +1,9 @@
+{
+  "framework": "flask",
+  "functions": {
+    "wsgi.py": {
+      "includeFiles": "{deployment/index.html,deployment/map_geometry.json,deployment/models/**,Dataset/kalteng_kabkota_BIG_valid.geojson,siaga_output/dataset_siaga_api.csv}",
+      "excludeFiles": "deployment/firms_key.local.txt"
+    }
+  }
+}
