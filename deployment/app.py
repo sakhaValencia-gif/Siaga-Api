@@ -9,6 +9,7 @@ import numpy as np
 from flask import Flask, jsonify, request, send_from_directory
 from live import latest, Unavailable, calculate, WIB
 from datetime import datetime, time, timezone
+from boosted import BoostedTrees
 from inference import ForestInference
 
 BASE=Path(__file__).resolve().parent
@@ -18,6 +19,16 @@ if key_file.is_file():
     if local_key:
         os.environ["FIRMS_MAP_KEY"] = local_key
 model=ForestInference(BASE/"models")
+boost = BoostedTrees(BASE/"models", model.features)
+
+def with_xgb(result, inputs=None):
+    rows = result["hasil"]
+    if inputs is None:
+        inputs = [[r["cuaca"][key] for key in model.features] for r in rows]
+    labels = boost.predict(inputs)
+    return dict(result, hasil=[dict(row, xgboost=model.meta["classes"][int(label)])
+                               for row, label in zip(rows, labels, strict=True)])
+
 app=Flask(__name__)
 by_date=defaultdict(list)
 with (BASE.parent/"siaga_output"/"dataset_siaga_api.csv").open(encoding="utf8",newline="") as f:
@@ -31,7 +42,7 @@ def home():
 @app.get("/api/terkini")
 def realtime():
     try:
-        return jsonify(latest(model))
+        return jsonify(with_xgb(latest(model)))
     except Unavailable as exc:
         return jsonify(error=str(exc)), 503
     except (ValueError, KeyError, TypeError, IndexError):
@@ -51,7 +62,7 @@ def daily():
     cutoff = datetime.combine(day + timedelta(days=1), time.min, WIB)
     try:
         result = calculate(model, cutoff.astimezone(timezone.utc), daily=True)
-        return jsonify(dict(result, mode="harian", tanggal_input=t))
+        return jsonify(dict(with_xgb(result), mode="harian", tanggal_input=t))
     except Unavailable as exc:
         return jsonify(error=str(exc)), 503
     except (KeyError, TypeError, ValueError, IndexError):
@@ -76,13 +87,13 @@ def historical():
     X=[[float(r[k]) for k in model.features] for r in rows]
     pred,votes=model.predict(X)
     t0=date.fromisoformat(t)
-    return jsonify(mode="simulasi historis",tanggal_input=t,
+    return jsonify(with_xgb(dict(mode="simulasi historis",tanggal_input=t,
         periode_prediksi=[str(t0+timedelta(days=1)),str(t0+timedelta(days=7))],
         hasil=[dict(kabupaten=r["kabupaten"],risiko=model.meta["classes"][int(q)],
                     aktual_historis=model.meta["classes"][int(r["kelas"])],
                     cuaca={k:float(r[k]) for k in ("hujan","suhu_maks","rh_min","angin","hs_padat_7h")},
                     suara_pohon={c:int(v[i]) for i,c in enumerate(model.meta["classes"])})
-               for r,q,v in zip(rows,pred,votes)])
+               for r,q,v in zip(rows,pred,votes)]), X))
 @app.post("/api/prediksi")
 def manual():
     payload=request.get_json(silent=True)
